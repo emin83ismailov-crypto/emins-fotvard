@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicinsk fotvård &amp; hembesök | Emins Medicinska Fotvård</title>
+  <meta name="description" content="Professionell medicinsk fotvård hemma hos dig i Upplands Väsby, Märsta, Sigtuna, Sollentuna, Järfälla, Solna, Vallentuna och Stockholm. Utbildad &amp; lärare på Axelsons Institute." />
+  <style>
+    :root {
+      --bg: #f9f7f3;
+      --surface: #ffffff;
+      --sage: #3f5e52;
+      --sage-light: #e8efe9;
+      --accent: #2c453b;
+      --text: #222624;
+      --muted: #5b635f;
+      --border: #e3dfd7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      max-width: 1080px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: var(--sage);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--sage); }
+    .btn {
+      display: inline-block;
+      background: var(--sage);
+      color: #fff !important;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--sage) !important;
+      border: 1.5px solid var(--sage);
+    }
+    .btn-sm { padding: 8px 16px; font-size: 0.9rem; }
+    .hero {
+      padding: 56px 0 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--sage-light);
+      color: var(--sage);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 2.5rem; line-height: 1.18; margin-bottom: 16px; }
+    h1 em { font-style: italic; color: var(--sage); }
+    .hero p { font-size: 1.1rem; color: var(--muted); margin-bottom: 24px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .trust-row {
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .hero-img-wrap {
+      background: var(--sage-light);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 14px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .img-caption { font-size: 0.88rem; color: var(--sage); font-weight: 600; }
+    section { padding: 56px 0; }
+    .sec-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.9rem; margin-bottom: 12px; }
+    .sec-lead { color: var(--muted); max-width: 680px; margin-bottom: 32px; font-size: 1.05rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .sec-alt .card { background: var(--bg); }
+    .price-tag { font-size: 2rem; font-weight: 800; color: var(--sage); margin: 10px 0; }
+    .price-tag span { font-size: 0.95rem; font-weight: 400; color: var(--muted); }
+    .check-list { list-style: none; margin: 16px 0 22px; }
+    .check-list li { padding: 6px 0 6px 24px; position: relative; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--sage); font-weight: 700; }
+    .problem-card h3 { color: var(--sage); font-size: 1.12rem; margin-bottom: 8px; }
+    .problem-card p { font-size: 0.95rem; color: var(--muted); }
+    .step-num { font-size: 1.5rem; font-weight: 800; color: var(--sage); margin-bottom: 6px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    summary { font-weight: 600; cursor: pointer; font-size: 1.02rem; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.96rem; }
+    .contact-box {
+      background: var(--sage);
+      color: #fff;
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+    .contact-box h2 { color: #fff; }
+    .contact-box p { color: #e8efe9; max-width: 600px; margin: 0 auto 24px; }
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn-white { background: #fff; color: var(--sage) !important; }
+    footer { text-align: center; padding: 28px 20px; font-size: 0.9rem; color: var(--muted); }
+    .chat-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--sage);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 999;
+    }
+    .chat-box {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 330px;
+      max-width: calc(100vw - 40px);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1000;
+    }
+    .chat-header {
+      background: var(--sage);
+      color: #fff;
+      padding: 14px 16px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-messages {
+      padding: 14px;
+      height: 230px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+    }
+    .msg-bot, .msg-user { padding: 10px 12px; border-radius: 12px; max-width: 85%; }
+    .msg-bot { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
+    .msg-user { background: var(--sage); color: #fff; align-self: flex-end; }
+    .chat-quick {
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+    .chat-quick button {
+      background: var(--sage-light);
+      color: var(--sage);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .chat-input { display: flex; border-top: 1px solid var(--border); }
+    .chat-input input { flex: 1; border: none; padding: 12px; font-size: 0.9rem; outline: none; }
+    .chat-input button { background: var(--sage); color: #fff; border: none; padding: 0 16px; font-weight: 600; cursor: pointer; }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 32px 0; }
+      h1 { font-size: 2rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="#" class="logo"><span class="logo-badge">E</span> Emins Medicinska Fotvård</a>
+    <nav class="nav-links">
+      <a href="#priser">Tjänster &amp; Priser</a>
+      <a href="#fotproblem">Fotproblem</a>
+      <a href="#om-mig">Om mig</a>
+      <a href="#faq">Vanliga frågor</a>
+    </nav>
+    <a href="tel:0735154486" class="btn btn-sm">Ring/SMS: 073-515 44 86</a>
+  </div>
+</header>
+<main>
+  <section class="container hero">
+    <div>
+      <span class="badge">Medicinsk fotvård – direkt hemma hos dig</span>
+      <h1>Trygga fötter. <em>Enklare vardag.</em></h1>
+      <p>Noggrann medicinsk fotvård med omtanke, högsta hygien och gott om tid i din egen hemmiljö. Jag besöker privatpersoner, seniorboenden, äldreboenden och LSS-boenden.</p>
+      <div class="hero-btns">
+        <a href="tel:0735154486" class="btn">Ring eller SMS:a 073-515 44 86</a>
+        <a href="mailto:Emin83ismailov@gmail.com" class="btn btn-outline">Skicka mejl</a>
+      </div>
+      <div class="trust-row">
+        ✓ Utbildad &amp; lärare på Axelsons Institute &nbsp;·&nbsp; ✓ Medlem i Sveriges Fotterapeuter &nbsp;·&nbsp; ✓ Behandlingsskadeförsäkring &nbsp;·&nbsp; ★ 5,0 i betyg på Google
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="profil.jpg" alt="Emin Ismailov – Medicinsk fotterapeut" onerror="this.style.display='none'" />
+      <div class="img-caption">Emin Ismailov – Diplomerad medicinsk fotterapeut</div>
+    </div>
+  </section>
+  <section id="priser" class="sec-alt">
+    <div class="container">
+      <h2>Tjänster &amp; priser</h2>
+      <p class="sec-lead">Varje behandling utförs lugnt och hygieniskt med steriliserade instrument. All utrustning och allt material tar jag med mig hem till dig.</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">För privatpersoner</span>
+          <h3>Hembesök &amp; seniorboende</h3>
+          <div class="price-tag">795 kr <span>/ behandling</span></div>
+          <ul class="check-list">
+            <li>Komplett medicinsk fotvård i ditt eget hem</li>
+            <li>Behandling av naglar, förhårdnader, liktornar och hälsprickor</li>
+            <li>Fotbad, avslutande insmörjning och personliga råd</li>
+            <li>Ingen framkörningsavgift inom mitt serviceområde</li>
+            <li>Betalning via Swish, faktura eller kort (friskvårdskvitto ingår)</li>
+          </ul>
+          <a href="tel:0735154486" class="btn">Boka hembesök: 073-515 44 86 →</a>
+        </div>
+        <div class="card">
+          <span class="badge">För verksamheter</span>
+          <h3>LSS &amp; äldreboende</h3>
+          <div class="price-tag">495 kr <span>/ behandling (vid flera på samma boende)</span></div>
+          <ul class="check-list">
+            <li>Trygg och anpassad medicinsk fotvård på plats</li>
+            <li>Lugnt bemötande med vana av demens och särskilda behov</li>
+            <li>Smidig samordning med personal eller anhöriga</li>
+            <li>Sterila instrument och komplett portabel utrustning</li>
+          </ul>
+          <a href="mailto:Emin83ismailov@gmail.com" class="btn btn-outline">Kontakta mig för samarbete →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="fotproblem" class="container">
+    <h2>Vanliga fotproblem jag hjälper dig med</h2>
+    <p class="sec-lead">Har du ont när du går eller svårt att nå ner till fötterna själv? Jag behandlar de flesta vanliga fotbesvär skonsamt i din egen hemmiljö.</p>
+    <div class="grid-3">
+      <div class="card problem-card"><h3>Nageltrång</h3><p>Skonsam klippning och avlastning när nagelkanten trycker eller växer in i huden, samt råd för att förebygga återfall.</p></div>
+      <div class="card problem-card"><h3>Förhårdnader</h3><p>Varsam borttagning av tjock, ömmande hud med skalpell och fil så att huden blir mjuk och smidig igen.</p></div>
+      <div class="card problem-card"><h3>Liktornar</h3><p>Precis borttagning av smärtande liktornar under foten eller mellan tårna, kombinerat med råd kring avlastning.</p></div>
+      <div class="card problem-card"><h3>Hälsprickor &amp; torra fötter</h3><p>Nedfilning av spruckna, hårda hälar och djupverkande återfuktning som hjälper huden att läka.</p></div>
+      <div class="card problem-card"><h3>Tjocka naglar &amp; nagelsvamp</h3><p>Professionell slipning och uttunning av förtjockade eller missfärgade naglar för att minska tryck i skon.</p></div>
+      <div class="card problem-card"><h3>Fotsvamp &amp; diabetesfötter</h3><p>Rengöring, hudvård och förebyggande kontroll av hud och naglar vid nedsatt känsel eller cirkulation.</p></div>
+    </div>
+  </section>
+  <section class="sec-alt">
+    <div class="container">
+      <h2>Så går ett besök till</h2>
+      <div class="grid-3" style="margin-top:24px;">
+        <div class="card"><div class="step-num">01. Bedömning</div><p>Vi börjar med att gå igenom dina fötter, eventuella besvär och dina önskemål i lugn och ro.</p></div>
+        <div class="card"><div class="step-num">02. Behandling</div><p>Fotvården utförs med modern portabel utrustning och sterila instrument medan du sitter bekvämt hemma.</p></div>
+        <div class="card"><div class="step-num">03. Råd &amp; uppföljning</div><p>Du får personliga tips kring strumpor, skor och egenvård för att hålla fötterna besvärsfria mellan besöken.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="om-mig" class="container">
+    <div class="grid-2" style="align-items:center;">
+      <div>
+        <h2>Hej, jag heter Emin</h2>
+        <p style="margin-bottom:14px;">Jag är diplomerad medicinsk fotterapeut och även verksam som <strong>lärare på Axelsons Institute</strong>. Jag brinner för att hjälpa människor till friskare fötter och en bekvämare vardag.</p>
+        <p style="margin-bottom:16px;">För mig är ett lugnt bemötande, högsta hygien och gott om tid självklarheter. Jag har stor erfarenhet av äldre samt personer med demens eller andra stödbehov.</p>
+        <ul class="check-list">
+          <li>Diplomerad medicinsk fotterapeut &amp; lärare på Axelsons Institute</li>
+          <li>Medlem i Sveriges Fotterapeuter</li>
+          <li>Innehar full behandlingsskadeförsäkring</li>
+          <li>5,0 av 5 stjärnor i kundbetyg på Google</li>
+        </ul>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="utrustning.jpg" alt="Medicinsk fotvård hembesök – Emins Fotvård" onerror="this.style.display='none'" />
+        <p style="font-size:0.9rem; color:var(--muted); margin-top:8px;">Portabel, steril utrustning – allt tas med hem till dig.</p>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="sec-alt">
+    <div class="container">
+      <h2>Vanliga frågor inför hembesöket</h2>
+      <div style="margin-top:24px;">
+        <details open><summary>Behöver jag förbereda något innan du kommer?</summary><p>Nej, jag tar med mig all utrustning, handdukar och produkter. Det enda som behövs är en bekväm stol eller fåtölj där du kan sitta och tillgång till ett vanligt eluttag.</p></details>
+        <details><summary>Kan anhöriga boka åt en förälder?</summary><p>Ja, absolut! Många bokningar görs av anhöriga. Vi kommer enkelt överens om tid och betalning via faktura eller Swish.</p></details>
+        <details><summary>Gäller friskvårdsbidraget?</summary><p>Ja, förebyggande fotvård är godkänt som friskvård hos Skatteverket och du får ett godkänt kvitto efter behandlingen.</p></details>
+        <details><summary>Vilka orter åker du till?</summary><p>Jag besöker Upplands Väsby, Märsta, Sigtuna, Sollentuna, Järfälla, Solna, Vallentuna och Stockholm med omnejd utan extra framkörningsavgift.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="container">
+    <div class="contact-box">
+      <h2>Välkommen att boka tid eller ställa en fråga</h2>
+      <p>Ring, skicka ett SMS eller mejla. Sitter jag i behandling svarar jag så fort jag är ledig – lämna ditt namn och telefonnummer så ringer jag upp samma dag.</p>
+      <div class="contact-links">
+        <a href="tel:0735154486" class="btn btn-white">Ring / SMS: 073-515 44 86</a>
+        <a href="mailto:Emin83ismailov@gmail.com" class="btn btn-outline" style="border-color:#fff; color:#fff !important;">Emin83ismailov@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><strong>Emins Medicinska Fotvård</strong> · Upplands Väsby · Märsta · Sigtuna · Sollentuna · Järfälla · Solna · Vallentuna · Stockholm</p>
+  <p style="margin-top:6px;">© 2026 Emins Medicinska Fotvård</p>
+</footer>
+<button class="chat-btn" onclick="toggleChat()">💬 Fråga Emins assistent</button>
+<div class="chat-box" id="chatBox">
+  <div class="chat-header"><span>Emins fotvårdsassistent</span><span style="cursor:pointer;" onclick="toggleChat()">✕</span></div>
+  <div class="chat-messages" id="chatMsgs"><div class="msg-bot">Hej! Jag svarar direkt på frågor om priser, hembesök och orter. Vad undrar du över?</div></div>
+  <div class="chat-quick">
+    <button onclick="askQuick('Vad kostar det?')">Priser</button>
+    <button onclick="askQuick('Vilka orter åker du till?')">Orter</button>
+    <button onclick="askQuick('Hur bokar jag?')">Boka tid</button>
+    <button onclick="askQuick('Behöver jag förbereda något?')">Inför besök</button>
+  </div>
+  <div class="chat-input"><input type="text" id="chatInput" placeholder="Skriv din fråga här..." onkeypress="if(event.key==='Enter') sendMsg()" /><button onclick="sendMsg()">Skicka</button></div>
+</div>
+<script>
+  function toggleChat() { const b = document.getElementById('chatBox'); b.style.display = b.style.display === 'flex' ? 'none' : 'flex'; }
+  function askQuick(q) { document.getElementById('chatInput').value = q; sendMsg(); }
+  function sendMsg() {
+    const i = document.getElementById('chatInput'), t = i.value.trim(); if (!t) return;
+    const m = document.getElementById('chatMsgs'); m.innerHTML += '<div class="msg-user">' + t + '</div>'; i.value = '';
+    const q = t.toLowerCase();
+    let r = 'Tack för din fråga! För snabbast hjälp eller bokning, ring eller SMS:a Emin på 073-515 44 86 eller mejla Emin83ismailov@gmail.com.';
+    if (q.includes('pris') || q.includes('kostar') || q.includes('betal') || q.includes('friskvård')) r = 'Ett hembesök för privatpersoner kostar 795 kr (ingen framkörningsavgift). För LSS- och äldreboenden kostar det 495 kr per person vid flera besök. Betalning sker via Swish, faktura eller kort, och friskvårdskvitto ingår.';
+    else if (q.includes('ort') || q.includes('var') || q.includes('kommer') || q.includes('märsta') || q.includes('väsby') || q.includes('stockholm')) r = 'Jag gör hembesök i Upplands Väsby, Märsta, Sigtuna, Sollentuna, Järfälla, Solna, Vallentuna och Stockholm med omnejd.';
+    else if (q.includes('boka') || q.includes('tid') || q.includes('telefon') || q.includes('nummer')) r = 'Du bokar enklast genom att ringa eller skicka ett SMS till 073-515 44 86, eller mejla Emin83ismailov@gmail.com.';
+    else if (q.includes('förbered') || q.includes('ta med') || q.includes('utrustning')) r = 'Du behöver inte förbereda något! Emin tar med all utrustning och handdukar. Det enda som behövs är en bekväm stol och ett eluttag.';
+    else if (q.includes('sår') || q.includes('infektion') || q.includes('ont') || q.includes('medicin')) r = 'Vid akuta sår eller kraftig infektion bör du kontakta vårdcentralen eller 1177. För vanlig medicinsk fotvård, nageltrång, liktornar eller förhårdnader är du varmt välkommen att ringa Emin på 073-515 44 86.';
+    setTimeout(() => { m.innerHTML += '<div class="msg-bot">' + r + '</div>'; m.scrollTop = m.scrollHeight; }, 300);
+  }
+</script>
+</body>
+</html>
