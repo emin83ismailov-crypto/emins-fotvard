@@ -320,10 +320,9 @@
     <h2>Boka tid online</h2>
     <p class="sec-lead">Välj önskad behandling och en ledig tid i kalendern nedan – gäller både hembesök (795 kr) och boenden (495 kr).</p>
     <div style="background:#fff;border:1px solid #e3dfd7;border-radius:16px;overflow:hidden;">
-          <iframe src="https://cal.com" style="width:100%;height:680px;border:none;" title="Boka tid hos Emins Medicinska Fotvård"></iframe>
+          <iframe src="https://cal.com/emin-ismailov-pnerkh?embed=true style="width:100%;height:680px;border:none;" title="Boka tid hos Emins Medicinska Fotvård"></iframe>
     </div>
   </section>
-
   <section id="fotproblem" class="container">
     <h2>Vanliga fotproblem jag hjälper dig med</h2>
     <p class="sec-lead">Har du ont när du går eller svårt att nå ner till fötterna själv? Jag behandlar de flesta vanliga fotbesvär skonsamt i din egen hemmiljö.</p>
@@ -333,7 +332,8 @@
       <div class="card problem-card"><h3>Liktornar</h3><p>Precis borttagning av smärtande liktornar under foten eller mellan tårna, kombinerat med råd kring avlastning.</p></div>
       <div class="card problem-card"><h3>Hälsprickor &amp; torra fötter</h3><p>Nedfilning av spruckna, hårda hälar och djupverkande återfuktning som hjälper huden att läka.</p></div>
       <div class="card problem-card"><h3>Tjocka naglar &amp; nagelsvamp</h3><p>Professionell slipning och uttunning av förtjockade eller missfärgade naglar för att minska tryck i skon.</p></div>
-      <div class="card problem-card"><h3>Fotsvamp &amp; diabetesfötter</h3><p>Rengöring, hudvård och förebyggande kontroll av hud och naglar vid nedsatt känsel eller cirkulation.</p></div>
+   <div class="card problem-card"><h3>Fotsvamp &amp; diabetesfötter</h3><p>Rengöring, hudvård och förebyggande kontroll av hud och naglar vid nedsatt känsel eller cirkulation.</p></div>
+      <div class="card problem-card"><h3>Fotvårtor</h3><p>Skonsam och hygienisk behandling av fotvårtor med nedfilning och anpassad egenvårdsrådgivning för bästa resultat.</p></div>
     </div>
   </section>
   <section class="sec-alt">
@@ -355,7 +355,6 @@
         <ul class="check-list">
           <li>Diplomerad medicinsk fotterapeut &amp; lärare på Axelsons Institute</li>
           <li>Medlem i Sveriges Fotterapeuter</li>
-          <li>Innehar full behandlingsskadeförsäkring</li>
           <li>5,0 av 5 stjärnor i kundbetyg på Google</li>
         </ul>
       </div>
@@ -371,7 +370,6 @@
       <div style="margin-top:24px;">
         <details open><summary>Behöver jag förbereda något innan du kommer?</summary><p>Nej, jag tar med mig all utrustning, handdukar och produkter. Det enda som behövs är en bekväm stol eller fåtölj där du kan sitta och tillgång till ett vanligt eluttag.</p></details>
         <details><summary>Kan anhöriga boka åt en förälder?</summary><p>Ja, absolut! Många bokningar görs av anhöriga. Vi kommer enkelt överens om tid och betalning via faktura eller Swish.</p></details>
-        <details><summary>Gäller friskvårdsbidraget?</summary><p>Ja, förebyggande fotvård är godkänt som friskvård hos Skatteverket och du får ett godkänt kvitto efter behandlingen.</p></details>
         <details><summary>Vilka orter åker du till?</summary><p>Jag besöker Upplands Väsby, Märsta, Sigtuna, Sollentuna, Järfälla, Solna, Vallentuna och Stockholm med omnejd utan extra framkörningsavgift.</p></details>
       </div>
     </div>
@@ -383,7 +381,7 @@
       <div class="contact-links">
         <a href="tel:0735154486" class="btn btn-white">Ring / SMS: 073-515 44 86</a>
       <a href="mailto:Emin83ismailov@gmail.com" class="btn btn-white">Emin83ismailov@gmail.com</a>
-        <a href="https://g.page" target="_blank" class="btn" style="background:#d97706;">Lämna 5 stjärnor på Google ★★★★★</a>
+        <a href="https://g.page/r/Cf4RwX1blWyKEAE/review" target="_blank" class="btn" style="background:#d97706;">Lämna 5 stjärnor på Google ★★★★★</a>
       </div>
     </div>
   </section>
@@ -415,8 +413,9 @@
     if (q.includes('pris') || q.includes('kostar') || q.includes('betal') || q.includes('friskvård')) r = 'Ett hembesök för privatpersoner kostar 795 kr (ingen framkörningsavgift). För LSS- och äldreboenden kostar det 495 kr per person vid flera besök. Betalning sker via Swish, faktura eller kort, och friskvårdskvitto ingår.';
     else if (q.includes('ort') || q.includes('var') || q.includes('kommer') || q.includes('märsta') || q.includes('väsby') || q.includes('stockholm')) r = 'Jag gör hembesök i Upplands Väsby, Märsta, Sigtuna, Sollentuna, Järfälla, Solna, Vallentuna och Stockholm med omnejd.';
     else if (q.includes('boka') || q.includes('tid') || q.includes('telefon') || q.includes('nummer')) r = 'Du bokar enklast genom att ringa eller skicka ett SMS till 073-515 44 86, eller mejla Emin83ismailov@gmail.com.';
-    else if (q.includes('förbered') || q.includes('ta med') || q.includes('utrustning')) r = 'Du behöver inte förbereda något! Emin tar med all utrustning och handdukar. Det enda som behövs är en bekväm stol och ett eluttag.';
-    else if (q.includes('sår') || q.includes('infektion') || q.includes('ont') || q.includes('medicin')) r = 'Vid akuta sår eller kraftig infektion bör du kontakta vårdcentralen eller 1177. För vanlig medicinsk fotvård, nageltrång, liktornar eller förhårdnader är du varmt välkommen att ringa Emin på 073-515 44 86.';
+  else if (q.includes('förbered') || q.includes('ta med') || q.includes('utrustning')) r = 'Du behöver inte förbereda något! Emin tar med all utrustning och handdukar. Det enda som behövs är en bekväm stol och ett eluttag.';
+    else if (q.includes('vårt')) r = 'Ja, Emin behandlar fotvårtor skonsamt hemma hos dig med nedfilning och anpassad behandling. Du kan boka tid direkt i kalendern här på sidan eller ringa/SMS:a 073-515 44 86.';
+  else if (q.includes('sår') || q.includes('infektion') || q.includes('ont') || q.includes('medicin')) r = 'Vid akuta sår eller kraftig infektion bör du kontakta vårdcentralen eller 1177. För vanlig medicinsk fotvård, nageltrång, liktornar eller förhårdnader är du varmt välkommen att ringa Emin på 073-515 44 86.';
     setTimeout(() => { m.innerHTML += '<div class="msg-bot">' + r + '</div>'; m.scrollTop = m.scrollHeight; }, 300);
   }
 </script>
